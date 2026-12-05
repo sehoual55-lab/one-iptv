@@ -7458,7 +7458,7 @@ answer turns out to be someone else's department.</p>
       var b = CFG.brand || {};
       var total = planTotal(plan, coConn);
       return (
-        "Nouvelle commande — " + (b.name || "ONE IPTV") + "\n\n" +
+        "Bonjour, je viens de passer ma commande sur " + (b.name || "ONE IPTV") + ". Pouvez-vous m'envoyer le lien de paiement ?\n\n" +
         "Formule : " + plan.name + " (" + termFr(plan) + ")\n" +
         "Connexions : " + coConn + "\n" +
         "Total : " + (total == null ? "à confirmer" : money(total)) + "\n" +
@@ -7524,11 +7524,11 @@ answer turns out to be someone else's department.</p>
       logOrder(plan, data);
 
       // WhatsApp method → open a pre-filled chat.
-      if (method.action === "whatsapp") {
+      if (method.action !== "redirect" || !method.url) {
         var c = CFG.contact || {};
         var url = "https://wa.me/" + c.whatsappNumber + "?text=" + encodeURIComponent(orderText(data, plan));
         showSuccess(plan, data, "whatsapp");
-        window.open(url, "_blank", "noopener");
+        window.setTimeout(function () { window.location.href = url; }, 1200);
         return;
       }
 
@@ -7562,7 +7562,7 @@ answer turns out to be someone else's department.</p>
           mode === "redirect"
             ? "Redirection vers la page de paiement sécurisé…"
             : mode === "whatsapp"
-              ? "Votre commande s'est ouverte dans WhatsApp. Si ce n'est pas le cas, appuyez sur le bouton ci-dessous."
+              ? "Commande enregistrée ! Ouverture de WhatsApp pour recevoir votre lien de paiement…"
               : "Votre commande a bien été enregistrée. Nous vous envoyons les instructions de paiement très vite — vous pouvez aussi nous écrire sur WhatsApp.";
       }
       panel.scrollTop = 0;
