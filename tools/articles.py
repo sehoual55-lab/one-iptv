@@ -48,7 +48,7 @@ def _cta(post):
       <p style="margin-top:1.8rem;display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center">
         <a class="btn btn--primary btn--lg" href="/pricing/">View Plans {icon("arrow-right")}</a>
         <button class="btn btn--ghost btn--lg" type="button" data-open-checkout>Get Started</button>
-        <a class="btn btn--outline btn--lg" href="https://wa.me/16615413954" data-whatsapp-link
+        <a class="btn btn--outline btn--lg" href="https://wa.me/447412820613" data-whatsapp-link
            target="_blank" rel="noopener">{icon("whatsapp")}WhatsApp</a>
       </p>
     </div>

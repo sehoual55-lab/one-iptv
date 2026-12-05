@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Blog article bodies, part 2."""
 
-WA_URL = "https://wa.me/16615413954"
+WA_URL = "https://wa.me/447412820613"
 WA = f'<a href="{WA_URL}" target="_blank" rel="noopener">WhatsApp</a>'
 # Back-compat alias so existing {TEL} interpolations render the WhatsApp link.
 TEL = WA

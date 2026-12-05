@@ -145,7 +145,7 @@ handoff updates:
 
 ```js
 contact: {
-  whatsappNumber: "16615413954",   // no "+", international format
+  whatsappNumber: "447412820613",   // no "+", international format
 }
 ```
 

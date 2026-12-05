@@ -6,8 +6,8 @@ import re
 
 SITE = "https://www.one-iptv.website"
 BRAND = "ONE IPTV"
-PHONE_DISPLAY = "+1 (661) 541-3954"
-PHONE_TEL = "+16615413954"
+PHONE_DISPLAY = "+44 7412 820613"
+PHONE_TEL = "+447412820613"
 EMAIL = "support@one-iptv.website"
 
 NAV = [

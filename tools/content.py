@@ -4,7 +4,7 @@
 from shell import icon, brand_svg, PHONE_DISPLAY, PHONE_TEL, EMAIL, SITE, BRAND
 
 # Contact is WhatsApp-only.
-WA_NUM = "16615413954"
+WA_NUM = "447412820613"
 WA_URL = f"https://wa.me/{WA_NUM}"
 WA = f'<a href="{WA_URL}" target="_blank" rel="noopener">WhatsApp</a>'
 
