@@ -228,7 +228,7 @@ window.ONE_IPTV_CONFIG = {
        message  – line shown above the order summary (leave "" to hide it)
      ---------------------------------------------------------------------- */
   promo: {
-    enabled: true,
+    enabled: false,
     planId: "exclusive",
     delayMs: 7000,
     showOnce: "session",
