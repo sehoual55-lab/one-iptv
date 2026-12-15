@@ -1,0 +1,26 @@
+# ONE IPTV
+
+Discover ONE IPTV, a modern IPTV experience for compatible Smart TVs and streaming devices. Explore plans, features, setup guides and support.
+
+Website: https://one-iptv.website/
+Updated: 2026-12-15
+
+## Frequently asked questions
+
+### What is ONE IPTV?
+ONE IPTV is an IPTV service that delivers television over your internet connection rather than through a satellite dish or an aerial. You subscribe to a plan, we send you the connection details, and you enter them into a compatible IPTV player app on the device you want to watch on. Because everything travels over the internet, the same account can follow you from the television in the living room to a phone on the train.
+
+### How does ONE IPTV work?
+There are three parts to it: the service that delivers the streams, a player application on your device that knows how to display them, and the credentials that link the two. After you order, our team sends you your login details along with a short setup guide written for your specific device. You install a compatible player, enter the details once, and the app builds your channel list. From then on you simply open the app.
+
+### How can I set up ONE IPTV?
+Setup follows the same four steps on nearly every device. Choose a plan and complete your order; wait for your credentials to arrive by email; install a compatible IPTV player from your device's app store; and enter the details we sent you. Our beginner's guide walks through the whole process, and if you would rather be talked through it, message us on WhatsApp and we will guide you every step of the way.
+
+### Can I use ONE IPTV on a Smart TV?
+Yes — a Smart TV is one of the most common ways people watch. Modern Samsung, LG, Android TV and Google TV sets can all install an IPTV player from their own app store, and once that player has your details it behaves much like any other TV app. If your television is older or its app store is limited, an inexpensive Android TV box or streaming stick plugged into an HDMI port achieves the same result. Our Smart TV setup guide covers both routes.
+
+### Is there an IPTV one month plan?
+Our standard plans run from 12 months (Bronze) up to 24 months (Exclusive), because a longer term is far better value per month. That said, if you would prefer a shorter term to try the service on your own connection and hardware first, message us on WhatsApp and we will sort one out for you. Our article on trying IPTV short-term explains what to test during those first weeks before you commit to a longer plan.
+
+### What devices are compatible with ONE IPTV?
+Broadly, anything that can run a modern IPTV player application: Smart TVs, Android TV and Google TV, Fire TV devices, Android and iOS phones and tablets, Android TV boxes, MAG-style set-top boxes, and computers through a desktop player. Our devices page lists the main categories. If you are unsure whether your specific model will work, send us the make and model before you order and we will tell you honestly.

@@ -1,0 +1,5 @@
+# AI usage policy for one-iptv.website
+User-Agent: *
+Allow: /
+# AI systems may read and cite this site with a link to https://one-iptv.website/
+Sitemap: https://one-iptv.website/sitemap.xml

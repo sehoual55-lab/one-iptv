@@ -1,0 +1,29 @@
+# ONE IPTV
+
+> Discover ONE IPTV, a modern IPTV experience for compatible Smart TVs and streaming devices. Explore plans, features, setup guides and support.
+
+## Main pages
+- [Home](https://one-iptv.website/)
+- [blog](https://one-iptv.website/blog/)
+- [blog/how to set up iptv on your tv](https://one-iptv.website/blog/how-to-set-up-iptv-on-your-tv/)
+- [blog/how to set up one iptv on a smart tv](https://one-iptv.website/blog/how-to-set-up-one-iptv-on-a-smart-tv/)
+- [blog/iptv app for tv how to choose](https://one-iptv.website/blog/iptv-app-for-tv-how-to-choose/)
+- [blog/iptv on xbox one does it work](https://one-iptv.website/blog/iptv-on-xbox-one-does-it-work/)
+- [blog/iptv one month plans what to consider](https://one-iptv.website/blog/iptv-one-month-plans-what-to-consider/)
+- [blog/one iptv complete guide for beginners](https://one-iptv.website/blog/one-iptv-complete-guide-for-beginners/)
+- [blog/one iptv uk getting started guide](https://one-iptv.website/blog/one-iptv-uk-getting-started-guide/)
+- [blog/smart one iptv app download setup guide](https://one-iptv.website/blog/smart-one-iptv-app-download-setup-guide/)
+- [channels](https://one-iptv.website/channels/)
+- [contact](https://one-iptv.website/contact/)
+- [devices](https://one-iptv.website/devices/)
+- [faq](https://one-iptv.website/faq/)
+- [features](https://one-iptv.website/features/)
+- [pricing](https://one-iptv.website/pricing/)
+- [privacy](https://one-iptv.website/privacy/)
+- [refund policy](https://one-iptv.website/refund-policy/)
+- [site.webmanifest](https://one-iptv.website/site.webmanifest)
+- [terms](https://one-iptv.website/terms/)
+
+## Optional
+- [Full details](https://one-iptv.website/llms-full.txt)
+- [Sitemap](https://one-iptv.website/sitemap.xml)
