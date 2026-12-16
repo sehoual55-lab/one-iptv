@@ -47,21 +47,17 @@
     return Math.max(c.min || 1, Math.min(c.max || 5, n));
   }
 
-  // total = base × (1 + (1 − discount) × (connections − 1))
+  // 2026-12-16 (streamly4k rule): each additional device is +50% of the plan price, total rounded to .99
   function planTotal(plan, connections) {
     if (isPlaceholder(plan)) return null;
-    var c = connConfig();
-    var d = typeof c.extraDiscount === "number" ? c.extraDiscount : 0.15;
-    var base = Number(plan.basePrice);
-    return base * (1 + (1 - d) * (Math.max(1, connections) - 1));
+    var base = Number(plan.basePrice), n = Math.max(1, connections || 1);
+    return n <= 1 ? base : Math.round(base * (1 + 0.5 * (n - 1))) - 0.01;
   }
 
   // What the extra connections would have cost at full price (for "you save X").
   function planSaving(plan, connections) {
     if (isPlaceholder(plan) || connections <= 1) return 0;
-    var c = connConfig();
-    var d = typeof c.extraDiscount === "number" ? c.extraDiscount : 0.15;
-    return Number(plan.basePrice) * d * (connections - 1);
+    return Number(plan.basePrice) * connections - planTotal(plan, connections);   // vs one plan per device
   }
 
   // The PAID term (bonus months are shown separately as "+N free").
@@ -285,6 +281,10 @@
     var set = function (sel, val) { var el = $(sel, card); if (el) el.textContent = val; };
 
     set("[data-plan-name]", plan.name);
+    var nameEl = $("[data-plan-name]", card);
+    if (nameEl && plan.tag) {
+      nameEl.insertAdjacentHTML("beforeend", ' <span class="plan__tag" data-plan-tag style="display:inline-block;vertical-align:middle;margin-left:.45rem;font-size:.68rem;font-weight:700;letter-spacing:.06em;padding:.22rem .55rem;border-radius:999px;color:var(--red-bright);background:rgba(255,43,59,.12);border:1px solid rgba(255,43,59,.35)">' + esc(plan.tag) + "</span>");
+    }
 
     // Term subtitle under the name, e.g. "15 months  +3 months free"
     var termEl = $("[data-plan-term]", card);
@@ -302,6 +302,13 @@
     if (priceEl) priceEl.textContent = (total == null) ? "$XX.XX" : money(total);
     var perEl = $("[data-plan-per]", card);
     if (perEl) perEl.textContent = "/ " + termLabel(plan);
+    var pmEl = $("[data-plan-permo]", card);
+    if (!pmEl && priceEl && priceEl.parentNode) {
+      pmEl = document.createElement("p"); pmEl.className = "plan__permo"; pmEl.setAttribute("data-plan-permo", "");
+      pmEl.style.cssText = "margin:.4rem 0 0;color:var(--text-dim);font-size:.92rem";
+      priceEl.parentNode.parentNode.insertBefore(pmEl, priceEl.parentNode.nextSibling);
+    }
+    if (pmEl && total != null) pmEl.innerHTML = "<b>" + conn + "</b> device" + (conn === 1 ? "" : "s") + " · ≈ " + money(total / plan.months) + "/mo";
 
     // Badge
     var badgeEl = $("[data-plan-badge]", card);
@@ -313,7 +320,7 @@
     // Stepper display
     set("[data-conn-count]", conn);
     var lbl = $("[data-conn-label]", card);
-    if (lbl) lbl.textContent = conn === 1 ? "connection" : "connections";
+    if (lbl) lbl.textContent = conn === 1 ? "device" : "devices";
     var dec = $("[data-conn-dec]", card), inc = $("[data-conn-inc]", card);
     if (dec) dec.disabled = conn <= (c.min || 1);
     if (inc) inc.disabled = conn >= (c.max || 5);
@@ -321,8 +328,7 @@
     // Connection note — matches the reference wording, with live saving added.
     var note = $("[data-conn-note]", card);
     if (note) {
-      var pct = Math.round((c.extraDiscount || 0.15) * 100);
-      var base = "First connection at the normal price · each additional <b>" + pct + "% cheaper</b>";
+      var base = "Each additional device is <b>+50%</b> of the plan price.";
       if (!isPlaceholder(plan) && conn > 1) {
         base += " · you save " + money(planSaving(plan, conn));
       }

@@ -26,9 +26,9 @@ window.ONE_IPTV_CONFIG = {
      2. CURRENCY
      ---------------------------------------------------------------------- */
   currency: {
-    code: "GBP",       // ISO code, used by Product/Offer schema
-    symbol: "£",
-    position: "before" // "before" => £19.99   |   "after" => 19.99 £
+    code: "USD",       // ISO code, used by Product/Offer schema   (2026-12-16: was GBP)
+    symbol: "$",
+    position: "before" // "before" => $19.99   |   "after" => 19.99 $
   },
 
   /* ----------------------------------------------------------------------
@@ -47,7 +47,10 @@ window.ONE_IPTV_CONFIG = {
     min: 1,
     max: 5,
     default: 1,
-    extraDiscount: 0.15      // 0.15 = each extra connection is 15% cheaper
+    extraDiscount: 0.15,     // (old rule, no longer used)
+    // 2026-12-16: same rule as streamly4k.com — each additional device is +50% of the plan price,
+    // total rounded to .99:  n = 1 -> price;  n > 1 -> round(price × (1 + 0.5 × (n − 1))) − 0.01
+    extraRate: 0.5
   },
 
   /* ----------------------------------------------------------------------
@@ -61,14 +64,16 @@ window.ONE_IPTV_CONFIG = {
      `months`      = the paid term.
      `bonusMonths` = extra months given free on top (0 = none).
      ---------------------------------------------------------------------- */
+  /* 2026-12-16: the streamly4k.com packs (USD). `tag` is shown next to the name. */
   plans: [
     {
-      id: "bronze",
-      name: "Bronze",
-      months: 12,
+      id: "monthly",
+      name: "Monthly",
+      months: 1,
       bonusMonths: 0,
-      basePrice: 39.99,
-      tagline: "12 months",
+      basePrice: 14.99,
+      tag: "TRY IT",
+      tagline: "1 month",
       badge: null,
       featured: false,
       features: [
@@ -85,63 +90,66 @@ window.ONE_IPTV_CONFIG = {
       ]
     },
     {
-      id: "gold",
-      name: "Gold",
-      months: 15,
-      bonusMonths: 3,
-      basePrice: 49.99,
-      tagline: "15 months",
-      badge: "Most popular",
+      id: "basic",
+      name: "Basic",
+      months: 3,
+      bonusMonths: 0,
+      basePrice: 39.99,
+      tag: "SAVE 11%",
+      tagline: "3 months",
+      badge: null,
+      featured: false,
+      features: [
+        "25,000+ live TV channels",
+        "100,000+ movies & series",
+        "4K / FHD / HD quality",
+        "All US & international channels",
+        "Compatible with all devices",
+        "TV guide (EPG)",
+        "Netflix, Prime Video & more",
+        "100% stable servers",
+        "24/7 technical support",
+        "Instant delivery"
+      ]
+    },
+    {
+      id: "standard",
+      name: "Standard",
+      months: 6,
+      bonusMonths: 0,
+      basePrice: 69.99,
+      tag: "SAVE 22%",
+      tagline: "6 months",
+      badge: null,
+      featured: false,
+      features: [
+        "25,000+ live TV channels",
+        "100,000+ movies & series",
+        "4K / FHD / HD quality",
+        "All US & international channels",
+        "Compatible with all devices",
+        "TV guide (EPG)",
+        "Netflix, Prime Video & more",
+        "100% stable servers",
+        "24/7 technical support",
+        "Instant delivery"
+      ]
+    },
+    {
+      id: "premium",
+      name: "Premium",
+      months: 12,
+      bonusMonths: 0,
+      basePrice: 99.99,
+      tag: "SAVE 44%",
+      tagline: "12 months",
+      badge: "Most Popular",
       featured: true,
       features: [
         "25,000+ live TV channels",
         "100,000+ movies & series",
         "4K / FHD / HD quality",
         "All US & international channels",
-        "Compatible with all devices",
-        "TV guide (EPG)",
-        "Netflix, Prime Video & more",
-        "100% stable servers",
-        "24/7 technical support",
-        "Instant delivery"
-      ]
-    },
-    {
-      id: "platinum",
-      name: "Platinum",
-      months: 15,
-      bonusMonths: 3,
-      basePrice: 59.99,
-      tagline: "15 months",
-      badge: null,
-      featured: false,
-      features: [
-        "25,000+ live TV channels",
-        "100,000+ movies & series",
-        "4K / FHD / HD quality",
-        "All US & international channels",
-        "Compatible with all devices",
-        "TV guide (EPG)",
-        "Netflix, Prime Video & more",
-        "100% stable servers",
-        "24/7 technical support",
-        "Instant delivery"
-      ]
-    },
-    {
-      id: "exclusive",
-      name: "Exclusive",
-      months: 24,
-      bonusMonths: 3,
-      basePrice: 84.99,
-      tagline: "24 months",
-      badge: "Best value",
-      featured: false,
-      features: [
-        "130,000+ live TV channels",
-        "140,000+ movies & series",
-        "4K / FHD / HD quality",
-        "All international channels",
         "Compatible with all devices",
         "TV guide (EPG)",
         "Netflix, Prime Video & more",
@@ -222,33 +230,33 @@ window.ONE_IPTV_CONFIG = {
      6b. WELCOME POPUP
      Opens the order form on a chosen plan shortly after the page loads.
        enabled  – master switch, set to false to turn the popup off
-       planId   – which plan the form opens on ("exclusive", "gold", ...)
+       planId   – which plan the form opens on ("premium", "standard", ...)
        delayMs  – wait before it appears
        showOnce – "session" (once per browser session), "day", or "always"
        message  – line shown above the order summary (leave "" to hide it)
      ---------------------------------------------------------------------- */
   promo: {
     enabled: false,
-    planId: "exclusive",
+    planId: "premium",
     delayMs: 7000,
     showOnce: "session",
 
     // Every line of the popup. Edit or translate here — no HTML to touch.
-    badge: "Exclusive offer",
-    line1: "Two years in one go,",
+    badge: "Premium offer",
+    line1: "A full year in one go,",
     line2: "and nothing left to pay",
-    lead: "The longest plan we offer, settled with a single payment.",
+    lead: "Our 12-month plan, settled with a single payment.",
     points: [
-      ["24 months + 3 free", "covered by one payment"],
+      ["12 months", "covered by one payment"],
       ["The price does not move", "for the whole period, and nothing renews on its own"],
-      ["Extra connections at \u221215%", "each additional connection is discounted automatically"]
+      ["Extra devices at +50%", "each additional device is half the plan price"]
     ],
     perMonth: "Works out at {permonth} a month across {totalmonths} months",
     formLabel: "Leave your details and we will come back to you",
     namePlaceholder: "Full name",
     emailPlaceholder: "Email address",
     phonePlaceholder: "WhatsApp number",
-    cta: "Order the Exclusive plan",
+    cta: "Order the Premium plan",
     compare: "Compare all four plans"
   },
 
