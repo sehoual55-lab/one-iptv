@@ -728,7 +728,10 @@
         var trigger = e.target.closest("[data-open-checkout]");
         if (!trigger) return;
         e.preventDefault();
-        open(trigger.getAttribute("data-open-checkout") || null);
+        // 2026-12-17 (owner): orders go through the real checkout page (order e-mail + order number), not WhatsApp
+        var pid = trigger.getAttribute("data-open-checkout") || "";
+        var q = pid ? "?plan=" + encodeURIComponent(pid) + (connState[pid] > 1 ? "&n=" + connState[pid] : "") : "";
+        window.location.href = "/checkout/" + q;
       });
     }
 
