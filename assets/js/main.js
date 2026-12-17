@@ -732,8 +732,8 @@
         var pid = trigger.getAttribute("data-open-checkout") || "";
         var wp = pid ? planById(pid) : null, wn = wp ? getConn(pid) : 1, wt = wp ? planTotal(wp, wn) : null;
         var wtxt = (wp && wt != null)
-          ? "Hi, I want the " + wp.name + " plan" + (wn > 1 ? " \u00b7 " + wn + " devices" : "") + " (" + money(wt) + "), how can I pay?"
-          : "Hi, I want an IPTV subscription, how can I pay?";
+          ? "Hi, I want the " + wp.name + " plan" + (wn > 1 ? " \u00b7 " + wn + " devices" : "") + " (" + money(wt) + "), how can I pay? (one-iptv.website)"
+          : "Hi, I want an IPTV subscription, how can I pay? (one-iptv.website)";
         var wu = "https://wa.me/" + (((CFG.contact || {}).whatsappNumber) || "447412836986") + "?text=" + encodeURIComponent(wtxt);
         window.__waLast = wu;
         if (window.__waDry) return;
