@@ -47,11 +47,11 @@
     return Math.max(c.min || 1, Math.min(c.max || 5, n));
   }
 
-  // 2026-12-16 (streamly4k rule): each additional device is +50% of the plan price, total rounded to .99
+  // 2026-12-17 (owner): each additional device costs 90% of the plan price (10% off), total rounded to .99
   function planTotal(plan, connections) {
     if (isPlaceholder(plan)) return null;
     var base = Number(plan.basePrice), n = Math.max(1, connections || 1);
-    return n <= 1 ? base : Math.round(base * (1 + 0.5 * (n - 1))) - 0.01;
+    return n <= 1 ? base : Math.round(base * (1 + 0.9 * (n - 1))) - 0.01;
   }
 
   // What the extra connections would have cost at full price (for "you save X").
@@ -328,7 +328,7 @@
     // Connection note — matches the reference wording, with live saving added.
     var note = $("[data-conn-note]", card);
     if (note) {
-      var base = "Each additional device is <b>+50%</b> of the plan price.";
+      var base = "Each additional device is <b>10% off</b> (90% of the plan price).";
       if (!isPlaceholder(plan) && conn > 1) {
         base += " · you save " + money(planSaving(plan, conn));
       }

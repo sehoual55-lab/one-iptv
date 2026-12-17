@@ -48,9 +48,9 @@ window.ONE_IPTV_CONFIG = {
     max: 5,
     default: 1,
     extraDiscount: 0.15,     // (old rule, no longer used)
-    // 2026-12-16: same rule as streamly4k.com — each additional device is +50% of the plan price,
-    // total rounded to .99:  n = 1 -> price;  n > 1 -> round(price × (1 + 0.5 × (n − 1))) − 0.01
-    extraRate: 0.5
+    // 2026-12-17 (owner): each additional device costs 90% of the plan price (10% off),
+    // total rounded to .99:  n = 1 -> price;  n > 1 -> round(price × (1 + 0.9 × (n − 1))) − 0.01
+    extraRate: 0.9
   },
 
   /* ----------------------------------------------------------------------
@@ -249,7 +249,7 @@ window.ONE_IPTV_CONFIG = {
     points: [
       ["12 months", "covered by one payment"],
       ["The price does not move", "for the whole period, and nothing renews on its own"],
-      ["Extra devices at +50%", "each additional device is half the plan price"]
+      ["Extra devices at 10% off", "each additional device is 90% of the plan price"]
     ],
     perMonth: "Works out at {permonth} a month across {totalmonths} months",
     formLabel: "Leave your details and we will come back to you",
