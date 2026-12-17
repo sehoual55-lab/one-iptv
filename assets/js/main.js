@@ -728,10 +728,18 @@
         var trigger = e.target.closest("[data-open-checkout]");
         if (!trigger) return;
         e.preventDefault();
-        // 2026-12-17 (owner): orders go through the real checkout page (order e-mail + order number), not WhatsApp
+        // wa-only 2026-12-17 (owner): no checkout, no order e-mail - the button opens WhatsApp with the plan message
         var pid = trigger.getAttribute("data-open-checkout") || "";
-        var q = pid ? "?plan=" + encodeURIComponent(pid) + (connState[pid] > 1 ? "&n=" + connState[pid] : "") : "";
-        window.location.href = "/checkout/" + q;
+        var wp = pid ? planById(pid) : null, wn = wp ? getConn(pid) : 1, wt = wp ? planTotal(wp, wn) : null;
+        var wtxt = (wp && wt != null)
+          ? "Hi, I want the " + wp.name + " plan" + (wn > 1 ? " \u00b7 " + wn + " devices" : "") + " (" + money(wt) + "), how can I pay?"
+          : "Hi, I want an IPTV subscription, how can I pay?";
+        var wu = "https://wa.me/" + (((CFG.contact || {}).whatsappNumber) || "447412820613") + "?text=" + encodeURIComponent(wtxt);
+        window.__waLast = wu;
+        if (window.__waDry) return;
+        var wa = document.createElement("a");
+        wa.href = wu; wa.target = "_blank"; wa.rel = "noopener";
+        try { wa.click(); } catch (x) { window.location.href = wu; }
       });
     }
 
